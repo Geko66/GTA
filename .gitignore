@@ -10,3 +10,8 @@ backups/
 i18n-staging/
 __pycache__/
 *.pyc
+
+# Bot de Discord: entorno local y registro
+discord-bot/.venv/
+discord-bot/data/
+.pytest_cache/

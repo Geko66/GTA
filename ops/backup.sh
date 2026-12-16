@@ -46,9 +46,21 @@ rc=$?
 set -e
 if [ "$rc" -gt 1 ]; then log "ERROR: tar terminó con código $rc"; exit 1; fi
 gzip -t "$tmp/serverdata.tar.gz"
+files="db.sql.gz serverdata.tar.gz"
+
+# 2b) Registro del bot de Discord (intentos de examen, tickets), si el bot está en marcha.
+#     Copia coherente con la API de copias de SQLite, sin parar el bot.
+BOT_CONTAINER="${BOT_CONTAINER:-discord-bot}"
+if [ "$(docker inspect -f '{{.State.Running}}' "$BOT_CONTAINER" 2>/dev/null)" = "true" ]; then
+  docker exec "$BOT_CONTAINER" python -c 'import sqlite3; d = sqlite3.connect("/tmp/bot-backup.sqlite3"); sqlite3.connect("/data/bot.sqlite3").backup(d); d.close()'
+  docker exec "$BOT_CONTAINER" cat /tmp/bot-backup.sqlite3 | gzip -9 > "$tmp/bot.sqlite3.gz"
+  docker exec "$BOT_CONTAINER" rm -f /tmp/bot-backup.sqlite3
+  gzip -t "$tmp/bot.sqlite3.gz"
+  files="$files bot.sqlite3.gz"
+fi
 
 # 3) Manifiesto con tamaños y sumas de comprobación.
-( cd "$tmp" && sha256sum db.sql.gz serverdata.tar.gz > SHA256SUMS && du -h db.sql.gz serverdata.tar.gz > SIZES )
+( cd "$tmp" && sha256sum $files > SHA256SUMS && du -h $files > SIZES )
 mv "$tmp" "$dest"
 log "Copia lista: $dest ($(du -sh "$dest" | cut -f1))"
 

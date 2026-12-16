@@ -1,0 +1,11 @@
+# Datos en ejecución y secretos: nunca entran en el contexto de construcción de una imagen
+.env
+serverdata/
+dbstore/
+backups/
+i18n-staging/
+.git/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+discord-bot/data/

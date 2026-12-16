@@ -1,7 +1,8 @@
 # Normativa de DefinitiveRP
 
-> **Borrador pendiente de aprobación del propietario.** Las preguntas del examen de whitelist
-> (`examen/preguntas.json`) citan los apartados por su número: si cambias la numeración, cambia también las citas.
+<!-- Aprobada por el propietario el 2026-12-16. El bot publica este archivo en #normativa (/setup).
+     Las preguntas del examen (examen/preguntas.json) citan los apartados por su número:
+     si cambias la numeración, ejecuta examen/validar.py. -->
 
 Entrar en el servidor supone aceptar esta normativa. El staff la aplica con sentido común: lo que
 importa es el espíritu de la norma, no buscarle huecos.

@@ -34,3 +34,31 @@ services:
     stdin_open: true
     tty: true
     mem_limit: 4g
+
+  # Bot propio de Discord (examen de whitelist + tickets). Solo arranca con el perfil "bot":
+  # añade COMPOSE_PROFILES=bot, DISCORD_BOT_TOKEN y DISCORD_GUILD_ID al archivo .env (ver discord-bot/README.md).
+  discord-bot:
+    profiles: ["bot"]
+    build:
+      context: .
+      dockerfile: discord-bot/Dockerfile
+    image: definitiverp-bot:local
+    container_name: discord-bot
+    restart: unless-stopped
+    environment:
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:-}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+    volumes:
+      - botdata:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    # Sin puertos: el bot solo sale hacia Discord.
+
+volumes:
+  botdata:

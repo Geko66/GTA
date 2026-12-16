@@ -1,6 +1,7 @@
 # Guía para nuevos jugadores de DefinitiveRP
 
-> Borrador pendiente de aprobación. Las teclas y comandos están comprobados en la configuración del servidor.
+<!-- Aprobada por el propietario el 2026-12-16. Teclas y comandos comprobados en la configuración del servidor. -->
+
 
 ## 1. Cómo entrar
 

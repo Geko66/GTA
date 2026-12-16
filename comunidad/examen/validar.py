@@ -26,8 +26,11 @@ def main() -> int:
     n, aprobado = cfg["preguntas_por_examen"], cfg["aciertos_para_aprobar"]
     if not 0 < aprobado <= n:
         fallos.append(f"config: aciertos_para_aprobar={aprobado} fuera de 1..{n}")
-    if len(preguntas) < 3 * n:
-        fallos.append(f"banco: {len(preguntas)} preguntas; hacen falta al menos {3 * n} para exámenes variados")
+    minimo = max(3 * n, int(cfg.get("minimo_preguntas_en_el_banco", 0)))
+    if len(preguntas) < minimo:
+        fallos.append(f"banco: {len(preguntas)} preguntas; hacen falta al menos {minimo}")
+    if cfg.get("no_repetir_preguntas_del_intento_anterior") and len(preguntas) < 2 * n:
+        fallos.append("banco: no da para dos exámenes seguidos sin repetir preguntas")
 
     ids, textos = Counter(), Counter()
     for i, p in enumerate(preguntas):

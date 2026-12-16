@@ -1,11 +1,14 @@
 {
   "version": 1,
-  "estado": "borrador pendiente de aprobación del propietario",
+  "estado": "aprobado por el propietario el 2026-12-16",
   "config": {
     "preguntas_por_examen": 10,
     "aciertos_para_aprobar": 8,
     "horas_de_espera_si_suspende": 24,
-    "barajar_opciones": true
+    "minutos_para_terminar": 15,
+    "barajar_opciones": true,
+    "no_repetir_preguntas_del_intento_anterior": true,
+    "minimo_preguntas_en_el_banco": 100
   },
   "preguntas": [
     {
@@ -475,6 +478,468 @@
       ],
       "correcta": 2,
       "explicacion": "Se rolea para construir una buena historia entre todos, no para ganar."
+    },
+    {
+      "id": "q40", "categoria": "conceptos", "norma": "2.1",
+      "pregunta": "¿Qué significa estar «OOC»?",
+      "opciones": ["Estar fuera del personaje", "Estar dentro del personaje", "Estar fuera de la ciudad", "Estar detenido por la policía"],
+      "correcta": 0,
+      "explicacion": "OOC (out of character) es lo que ocurre fuera del juego."
+    },
+    {
+      "id": "q41", "categoria": "conceptos", "norma": "2.1",
+      "pregunta": "Mientras estás conectado en la ciudad, ¿cuándo estás IC?",
+      "opciones": ["Solo cuando hablas con la policía", "Siempre", "Solo durante los atracos", "Solo de noche"],
+      "correcta": 1,
+      "explicacion": "En la ciudad estás siempre dentro del personaje."
+    },
+    {
+      "id": "q42", "categoria": "conceptos", "norma": "2.2",
+      "pregunta": "Tu banda te dice por una llamada de Discord dónde está la policía, pero tu personaje no tiene forma de saberlo. ¿Puedes usarlo?",
+      "opciones": ["Sí, es tu banda", "Sí, si la llamada es corta", "No, sería metagaming", "Sí, si no lo dices en voz alta"],
+      "correcta": 2,
+      "explicacion": "Lo que llega por canales fuera del juego no lo sabe tu personaje."
+    },
+    {
+      "id": "q43", "categoria": "conceptos", "norma": "2.2",
+      "pregunta": "Reconoces a un enmascarado solo porque le conoces fuera del juego. ¿Qué hace tu personaje?",
+      "opciones": ["Le llama por su nombre", "Avisa a la policía de quién es", "Lo cuenta en el chat", "Nada: tu personaje no tiene forma de reconocerle"],
+      "correcta": 3,
+      "explicacion": "Usar lo que sabes como jugador para identificar a alguien es metagaming."
+    },
+    {
+      "id": "q44", "categoria": "conceptos", "norma": "2.3",
+      "pregunta": "Te esposan y escribes «/me rompe las esposas con las manos». ¿Qué es eso?",
+      "opciones": ["Powergaming", "Un rol correcto", "Metagaming", "Valorar la vida"],
+      "correcta": 0,
+      "explicacion": "Hacer acciones imposibles para salirte con la tuya es powergaming."
+    },
+    {
+      "id": "q45", "categoria": "conceptos", "norma": "2.3",
+      "pregunta": "¿Cuál de estos /me es correcto?",
+      "opciones": ["/me esquiva todas las balas", "/me intenta empujarle para abrirse paso", "/me le noquea sin que pueda hacer nada", "/me se cura las heridas de bala al instante"],
+      "correcta": 1,
+      "explicacion": "Un /me describe un intento realista y deja reaccionar al otro."
+    },
+    {
+      "id": "q46", "categoria": "conceptos", "norma": "2.3",
+      "pregunta": "¿Por qué el powergaming estropea el rol?",
+      "opciones": ["Porque gasta dinero del juego", "Porque provoca lag", "Porque impide que el otro decida cómo reacciona su personaje", "Porque aburre al staff"],
+      "correcta": 2,
+      "explicacion": "El rol es compartido: imponer resultados quita al otro su parte de la historia."
+    },
+    {
+      "id": "q47", "categoria": "conceptos", "norma": "1.1",
+      "pregunta": "¿Qué actitud se espera de los jugadores?",
+      "opciones": ["Ganar siempre", "Molestar a otros para divertirse", "Jugar solo a lo suyo", "Rolear para que la historia sea buena para todos"],
+      "correcta": 3,
+      "explicacion": "Se rolea pensando en la historia común, no en ganar."
+    },
+    {
+      "id": "q48", "categoria": "conceptos", "norma": "1.2",
+      "pregunta": "¿Quién tiene la última palabra cuando una situación no está clara en la normativa?",
+      "opciones": ["El staff", "El jugador con más horas", "La banda más grande", "El que se queje primero"],
+      "correcta": 0,
+      "explicacion": "En caso de duda, decide el staff."
+    },
+    {
+      "id": "q49", "categoria": "conceptos", "norma": "1.2",
+      "pregunta": "Una norma no menciona tu caso exacto, pero lo que quieres hacer va contra su espíritu. ¿Puedes hacerlo?",
+      "opciones": ["Sí, si no está escrito", "No, importa el espíritu de la norma", "Sí, si lo haces rápido", "Sí, si nadie lo graba"],
+      "correcta": 1,
+      "explicacion": "La normativa se aplica por su espíritu, no buscándole huecos."
+    },
+    {
+      "id": "q50", "categoria": "personaje", "norma": "3.1",
+      "pregunta": "¿Cuál de estos nombres de personaje NO es válido?",
+      "opciones": ["Carlos Ruiz Pardo", "Ana Beltrán Gil", "Elon Musk", "Marta Soler Vidal"],
+      "correcta": 2,
+      "explicacion": "No se usan nombres de famosos."
+    },
+    {
+      "id": "q51", "categoria": "personaje", "norma": "3.1",
+      "pregunta": "¿Puede tu personaje llamarse «Walter White», como el protagonista de una serie famosa?",
+      "opciones": ["Sí, es un nombre normal", "Sí, si te gusta la serie", "Sí, si cambias una letra", "No, es un personaje de ficción"],
+      "correcta": 3,
+      "explicacion": "No se permiten nombres de personajes de ficción."
+    },
+    {
+      "id": "q52", "categoria": "personaje", "norma": "3.1",
+      "pregunta": "¿Se permite un nombre de broma u ofensivo para el personaje?",
+      "opciones": ["No", "Sí, si es gracioso", "Sí, solo en el apellido", "Sí, si es corto"],
+      "correcta": 0,
+      "explicacion": "El nombre debe ser realista: sin bromas ni ofensas."
+    },
+    {
+      "id": "q53", "categoria": "personaje", "norma": "3.2",
+      "pregunta": "¿Puedes copiar el nombre y la ropa de otro jugador del servidor para hacerte pasar por él?",
+      "opciones": ["Sí, es rol de engaño", "No, está prohibido", "Sí, si es de otra banda", "Sí, si luego le robas"],
+      "correcta": 1,
+      "explicacion": "No se puede hacer pasar por otro jugador."
+    },
+    {
+      "id": "q54", "categoria": "personaje", "norma": "3.2",
+      "pregunta": "¿Puedes interpretar a un político real?",
+      "opciones": ["Sí, si es en broma", "Sí, si no dices su partido", "No, no se interpreta a personas reales", "Sí, en época de elecciones"],
+      "correcta": 2,
+      "explicacion": "No se interpreta a personas reales."
+    },
+    {
+      "id": "q55", "categoria": "personaje", "norma": "1.3",
+      "pregunta": "Un amigo tuyo de 15 años quiere jugar en el servidor. ¿Puede?",
+      "opciones": ["Sí, si tú le vigilas", "Sí, si no usa micrófono", "Sí, solo los fines de semana", "No, la edad mínima es 18 años"],
+      "correcta": 3,
+      "explicacion": "Hay que tener 18 años o más."
+    },
+    {
+      "id": "q56", "categoria": "valorar_vida", "norma": "4.1",
+      "pregunta": "Te atracan con un cuchillo al cuello y llevas un arma guardada en la mochila. ¿Qué haces?",
+      "opciones": ["Obedeces: con un cuchillo al cuello no da tiempo a sacar nada", "Sacas el arma rápidamente", "Te ríes de ellos", "Sales del juego"],
+      "correcta": 0,
+      "explicacion": "Tu personaje quiere vivir: en esa situación, obedece."
+    },
+    {
+      "id": "q57", "categoria": "valorar_vida", "norma": "4.1",
+      "pregunta": "Estás herido y un grupo armado te ordena tirarte al suelo. ¿Qué haces?",
+      "opciones": ["Corres hacia ellos", "Te tiras al suelo y roleas el miedo", "Les ignoras", "Sacas el teléfono para grabarles"],
+      "correcta": 1,
+      "explicacion": "En clara desventaja, se obedece y se rolea el miedo."
+    },
+    {
+      "id": "q58", "categoria": "valorar_vida", "norma": "4.1",
+      "pregunta": "¿Qué significa «valorar la vida»?",
+      "opciones": ["No gastar dinero", "No conducir de noche", "Actuar como alguien que quiere seguir vivo", "Comer y beber en el juego"],
+      "correcta": 2,
+      "explicacion": "Tu personaje teme por su vida y actúa en consecuencia."
+    },
+    {
+      "id": "q59", "categoria": "valorar_vida", "norma": "4.1",
+      "pregunta": "Tras una persecución, varios policías te apuntan y tú estás solo. ¿Cuál es la reacción correcta?",
+      "opciones": ["Disparar primero", "Huir corriendo entre las balas", "Burlarte de ellos", "Rendirte o intentar negociar"],
+      "correcta": 3,
+      "explicacion": "Enfrentarte a una desventaja tan clara no es valorar la vida."
+    },
+    {
+      "id": "q60", "categoria": "valorar_vida", "norma": "4.2",
+      "pregunta": "En un atraco, ¿quién puede ser rehén?",
+      "opciones": ["Alguien que estaba allí y no forma parte del atraco", "Un compañero de tu banda", "Un amigo que se ofrece", "Un jugador de otra banda que está de acuerdo"],
+      "correcta": 0,
+      "explicacion": "Los rehenes deben ser reales, nunca pactados."
+    },
+    {
+      "id": "q61", "categoria": "valorar_vida", "norma": "4.2",
+      "pregunta": "Tu banda pide a un conocido que finja ser rehén a cambio de dinero. ¿Está permitido?",
+      "opciones": ["Sí, si cobra", "No, es un rehén pactado", "Sí, si es de otra banda", "Sí, si la policía no lo sabe"],
+      "correcta": 1,
+      "explicacion": "Los rehenes pactados están prohibidos."
+    },
+    {
+      "id": "q62", "categoria": "muerte", "norma": "5.1",
+      "pregunta": "Un médico te reanima en la calle tras un tiroteo. ¿Puedes contar a la policía quién te disparó?",
+      "opciones": ["No, lo olvidas todo", "Solo si pagas al médico", "Sí, recuerdas hasta que perdiste el conocimiento", "Solo por /ooc"],
+      "correcta": 2,
+      "explicacion": "Si te reaniman, recuerdas lo ocurrido hasta quedar inconsciente."
+    },
+    {
+      "id": "q63", "categoria": "muerte", "norma": "5.2",
+      "pregunta": "¿Qué es la NLR?",
+      "opciones": ["Una norma de conducción", "La edad mínima para jugar", "Un tipo de atraco", "La norma de olvidar lo que te llevó a morir al reaparecer"],
+      "correcta": 3,
+      "explicacion": "NLR (nueva vida): al reaparecer en el hospital olvidas el rol que te llevó a morir."
+    },
+    {
+      "id": "q64", "categoria": "muerte", "norma": "5.2",
+      "pregunta": "Reapareces en el hospital y tus amigos te dicen por Discord quién te mató. ¿Puedes ir a por él?",
+      "opciones": ["No: tu personaje lo ha olvidado y además sería metagaming", "Sí, inmediatamente", "Sí, pasados 5 minutos", "Sí, si llevas otra ropa"],
+      "correcta": 0,
+      "explicacion": "Al reaparecer olvidas lo ocurrido, y la información de Discord no vale en el rol."
+    },
+    {
+      "id": "q65", "categoria": "muerte", "norma": "5.2",
+      "pregunta": "Tras reaparecer en el hospital, ¿cuánto debes esperar para volver a la zona donde moriste?",
+      "opciones": ["5 minutos", "30 minutos", "2 horas", "No hay que esperar"],
+      "correcta": 1,
+      "explicacion": "No se vuelve a la zona del conflicto en 30 minutos."
+    },
+    {
+      "id": "q66", "categoria": "muerte", "norma": "5.3",
+      "pregunta": "¿Puede un jugador pedir la muerte permanente de su propio personaje?",
+      "opciones": ["No, nunca", "Solo pagando", "Sí, el dueño del personaje puede pedirla", "Solo si lo matan tres veces"],
+      "correcta": 2,
+      "explicacion": "La muerte permanente la puede pedir el dueño del personaje; en otro caso la aprueba el staff."
+    },
+    {
+      "id": "q67", "categoria": "muerte", "norma": "5.3",
+      "pregunta": "Tu banda quiere que el personaje de un rival muera para siempre. ¿Qué hace falta?",
+      "opciones": ["Nada más que matarlo", "Una votación de la banda", "Matarlo en una zona segura", "La aprobación del staff mediante un ticket"],
+      "correcta": 3,
+      "explicacion": "La muerte permanente de otro personaje necesita aprobación del staff."
+    },
+    {
+      "id": "q68", "categoria": "conflictos", "norma": "6.1",
+      "pregunta": "Un desconocido te dispara nada más verte, sin decir nada. ¿Qué incumple?",
+      "opciones": ["El rol previo antes de la violencia (es RDM)", "La conducción realista", "La edad mínima", "Las normas del nombre"],
+      "correcta": 0,
+      "explicacion": "Atacar sin rol previo es RDM."
+    },
+    {
+      "id": "q69", "categoria": "conflictos", "norma": "6.1",
+      "pregunta": "¿Cuál es un buen inicio para un rol de atraco a un peatón?",
+      "opciones": ["Disparar sin avisar", "Dar una orden clara: «¡Manos arriba, dame la cartera!»", "Atropellarle primero", "Esperar a que se desconecte"],
+      "correcta": 1,
+      "explicacion": "La violencia necesita un rol previo claro y opción de reaccionar."
+    },
+    {
+      "id": "q70", "categoria": "conflictos", "norma": "6.2",
+      "pregunta": "Atropellas a propósito a un peatón con el que no tenías ningún rol. ¿Qué es?",
+      "opciones": ["Metagaming", "Combat logging", "VDM", "NLR"],
+      "correcta": 2,
+      "explicacion": "Usar el vehículo como arma sin rol es VDM."
+    },
+    {
+      "id": "q71", "categoria": "conflictos", "norma": "6.2",
+      "pregunta": "¿Puedes matar a alguien porque «te ha mirado mal», sin más rol?",
+      "opciones": ["Sí, si tu personaje es agresivo", "Sí, si es de noche", "Sí, si es de otra banda", "No, eso es RDM"],
+      "correcta": 3,
+      "explicacion": "Matar sin un rol que lo justifique es RDM."
+    },
+    {
+      "id": "q72", "categoria": "conflictos", "norma": "6.3",
+      "pregunta": "¿Cuál de estos lugares es una zona segura?",
+      "opciones": ["Una comisaría", "Un aparcamiento", "Una playa", "Un callejón"],
+      "correcta": 0,
+      "explicacion": "Hospital, comisarías y ayuntamiento son zonas seguras."
+    },
+    {
+      "id": "q73", "categoria": "conflictos", "norma": "6.3",
+      "pregunta": "Persigues a alguien que entra corriendo en el hospital. ¿Puedes dispararle dentro?",
+      "opciones": ["Sí, si empezó fuera", "No, el hospital es zona segura", "Sí, si no hay médicos", "Sí, con silenciador"],
+      "correcta": 1,
+      "explicacion": "En las zonas seguras no hay rol agresivo."
+    },
+    {
+      "id": "q74", "categoria": "conflictos", "norma": "6.3",
+      "pregunta": "¿Se puede robar a alguien dentro del ayuntamiento?",
+      "opciones": ["Sí, si es rápido", "Sí, si nadie mira", "No, el ayuntamiento es zona segura", "Sí, si lleva mucho dinero"],
+      "correcta": 2,
+      "explicacion": "El ayuntamiento es zona segura."
+    },
+    {
+      "id": "q75", "categoria": "conflictos", "norma": "6.4",
+      "pregunta": "¿Puedes asaltar a un policía de servicio para quedarte con sus armas?",
+      "opciones": ["Sí, si está solo", "Sí, si las devuelves", "Sí, si no te ven", "No, salvo con un rol aprobado por el staff"],
+      "correcta": 3,
+      "explicacion": "No se ataca a policías ni médicos de servicio para conseguir su equipo."
+    },
+    {
+      "id": "q76", "categoria": "conflictos", "norma": "6.4",
+      "pregunta": "Un médico de servicio viene a reanimar a tu rival. ¿Puedes atacar al médico?",
+      "opciones": ["No, mientras atiende no se le ataca", "Sí, para que no lo reanime", "Sí, si lleva bata", "Sí, si es de noche"],
+      "correcta": 0,
+      "explicacion": "No se ataca a un médico mientras atiende a alguien."
+    },
+    {
+      "id": "q77", "categoria": "conflictos", "norma": "6.5",
+      "pregunta": "¿De qué depende que se pueda atracar una joyería?",
+      "opciones": ["De la hora del día", "De que haya un mínimo de policías de servicio", "De cuánto dinero tengas", "De que llueva"],
+      "correcta": 1,
+      "explicacion": "Los atracos necesitan un mínimo de policías conectados y de servicio."
+    },
+    {
+      "id": "q78", "categoria": "conflictos", "norma": "6.5",
+      "pregunta": "Faltan policías para atracar el banco y un amigo propone ponerse de servicio solo para cumplir el mínimo. ¿Se permite?",
+      "opciones": ["Sí, si lleva uniforme", "Sí, si se desconecta después", "No, es saltarse el límite", "Sí, si avisáis al staff"],
+      "correcta": 2,
+      "explicacion": "No se buscan formas de saltarse el mínimo de policías."
+    },
+    {
+      "id": "q79", "categoria": "conflictos", "norma": "6.2",
+      "pregunta": "¿Puedes embestir con tu coche a otro jugador sin ningún rol previo?",
+      "opciones": ["Sí, si el coche es robado", "Sí, si el golpe es flojo", "Sí, si es divertido", "No, es VDM"],
+      "correcta": 3,
+      "explicacion": "Usar un vehículo como arma sin rol es VDM."
+    },
+    {
+      "id": "q80", "categoria": "comunicacion", "norma": "7.1",
+      "pregunta": "Quieres que se sepa que tu personaje rebusca en sus bolsillos. ¿Cómo lo haces?",
+      "opciones": ["/me rebusca algo en sus bolsillos", "/ooc estoy buscando algo", "Lo gritas por voz", "No se puede mostrar"],
+      "correcta": 0,
+      "explicacion": "Las acciones que no se ven se describen con /me."
+    },
+    {
+      "id": "q81", "categoria": "comunicacion", "norma": "7.1",
+      "pregunta": "¿Cuál es la forma principal de rolear en el servidor?",
+      "opciones": ["Por chat escrito", "Por voz con micrófono", "Por mensajes de Discord", "Con emojis"],
+      "correcta": 1,
+      "explicacion": "Se rolea por voz con micrófono."
+    },
+    {
+      "id": "q82", "categoria": "comunicacion", "norma": "7.2",
+      "pregunta": "¿Puedes usar /ooc para charlar largo y tendido de fútbol con otros jugadores?",
+      "opciones": ["Sí, siempre", "Sí, si estás aburrido", "No, /ooc es solo para dudas breves", "Sí, si escribes en minúsculas"],
+      "correcta": 2,
+      "explicacion": "Lo OOC se reduce al mínimo."
+    },
+    {
+      "id": "q83", "categoria": "comunicacion", "norma": "7.2",
+      "pregunta": "En mitad de una escena se te cierra el juego y vuelves a entrar. ¿Qué haces?",
+      "opciones": ["Lo explicas a gritos por voz", "Abandonas la escena", "Empiezas otro rol", "Avisas por /report o ticket si hace falta y retomas el rol"],
+      "correcta": 3,
+      "explicacion": "Los problemas técnicos se avisan por /report o ticket, sin romper la escena."
+    },
+    {
+      "id": "q84", "categoria": "comunicacion", "norma": "7.3",
+      "pregunta": "Un jugador usa insultos homófobos «porque su personaje es así». ¿Qué haces?",
+      "opciones": ["Terminas la escena y lo reportas: está prohibido siempre", "Le sigues el juego", "Le insultas tú también", "Nada, es IC"],
+      "correcta": 0,
+      "explicacion": "La discriminación está prohibida también dentro del personaje."
+    },
+    {
+      "id": "q85", "categoria": "comunicacion", "norma": "7.3",
+      "pregunta": "¿Hay contenido prohibido incluso dentro del personaje?",
+      "opciones": ["No, dentro del personaje vale todo", "Sí: la violencia sexual y la discriminación", "Solo las palabrotas", "Solo hablar de política"],
+      "correcta": 1,
+      "explicacion": "La violencia sexual y la discriminación están prohibidas siempre."
+    },
+    {
+      "id": "q86", "categoria": "comunicacion", "norma": "7.1",
+      "pregunta": "¿Para qué NO sirve /me?",
+      "opciones": ["Para describir un gesto", "Para describir una acción", "Para hablar de cosas de fuera del juego", "Para describir un detalle que no se ve"],
+      "correcta": 2,
+      "explicacion": "/me es para acciones del personaje; lo de fuera del juego no va ahí."
+    },
+    {
+      "id": "q87", "categoria": "conduccion", "norma": "8.1",
+      "pregunta": "Con un coche de calle normal, ¿puedes subir campo a través una montaña escarpada?",
+      "opciones": ["Sí, si es de noche", "Sí, si nadie te ve", "Sí, si el coche es tuyo", "No, no es realista"],
+      "correcta": 3,
+      "explicacion": "Se conduce como lo haría una persona real con ese vehículo."
+    },
+    {
+      "id": "q88", "categoria": "conduccion", "norma": "8.1",
+      "pregunta": "Chocas a gran velocidad contra un muro. ¿Qué es lo realista?",
+      "opciones": ["Rolear heridas y daños, y pedir ayuda si hace falta", "Salir andando como si nada", "Seguir conduciendo igual", "Salir del juego"],
+      "correcta": 0,
+      "explicacion": "Después de un choque fuerte se rolean los daños y las heridas."
+    },
+    {
+      "id": "q89", "categoria": "conduccion", "norma": "8.1",
+      "pregunta": "¿Qué es lo correcto en una persecución policial?",
+      "opciones": ["Saltar por montes rocosos con un deportivo", "Conducir de forma realista según el vehículo", "Ir en dirección contraria a 200 km/h sin consecuencias", "Desconectarte si te alcanzan"],
+      "correcta": 1,
+      "explicacion": "La conducción debe ser realista también en una persecución."
+    },
+    {
+      "id": "q90", "categoria": "conduccion", "norma": "8.2",
+      "pregunta": "Te estás quedando sin salida en una persecución y cierras el juego. ¿Qué incumples?",
+      "opciones": ["Valorar la vida", "Metagaming", "La prohibición de desconectarse para evitar el rol", "Ninguna norma"],
+      "correcta": 2,
+      "explicacion": "Desconectarse para evitar un rol (combat logging) está prohibido."
+    },
+    {
+      "id": "q91", "categoria": "conduccion", "norma": "8.2",
+      "pregunta": "Se te cae la conexión sin querer en mitad de una detención. ¿Qué haces?",
+      "opciones": ["Nada, ya te has escapado", "Te creas otro personaje", "Esperas un día para volver", "Vuelves a entrar y avisas al staff para retomar el rol"],
+      "correcta": 3,
+      "explicacion": "Un corte no sirve para escapar del rol: se retoma."
+    },
+    {
+      "id": "q92", "categoria": "staff", "norma": "9.1",
+      "pregunta": "¿Está permitido un programa que muestra a los jugadores a través de las paredes?",
+      "opciones": ["No, son trampas", "Sí, si solo miras", "Sí, si eres policía", "Sí, una vez al día"],
+      "correcta": 0,
+      "explicacion": "Los programas de trampas están prohibidos."
+    },
+    {
+      "id": "q93", "categoria": "staff", "norma": "9.1",
+      "pregunta": "Un amigo te ofrece un menú de trampas «indetectable». ¿Qué haces?",
+      "opciones": ["Lo pruebas un rato", "Lo rechazas: está prohibido", "Lo usas solo en trabajos legales", "Lo compartes con tu banda"],
+      "correcta": 1,
+      "explicacion": "Usar trampas está prohibido, se detecten o no."
+    },
+    {
+      "id": "q94", "categoria": "staff", "norma": "9.2",
+      "pregunta": "Descubres que atravesando una pared entras en la cámara del banco. ¿Qué haces?",
+      "opciones": ["Lo usas en el próximo atraco", "Se lo cuentas a tu banda", "No lo usas y lo reportas por ticket", "Lo vendes a otra banda"],
+      "correcta": 2,
+      "explicacion": "Los errores que dan ventaja no se usan: se reportan."
+    },
+    {
+      "id": "q95", "categoria": "staff", "norma": "9.2",
+      "pregunta": "Un objeto se te duplica en el inventario por un error. ¿Qué haces?",
+      "opciones": ["Lo vendes rápido", "Lo guardas por si acaso", "Lo regalas", "Avisas al staff por ticket y no lo usas"],
+      "correcta": 3,
+      "explicacion": "Los errores que dan ventaja se reportan y no se aprovechan."
+    },
+    {
+      "id": "q96", "categoria": "staff", "norma": "10.1",
+      "pregunta": "¿Dónde se abre un ticket en Discord?",
+      "opciones": ["En el canal #soporte", "En el canal general", "Por mensaje privado al dueño", "En el chat del juego"],
+      "correcta": 0,
+      "explicacion": "Los tickets se abren en #soporte."
+    },
+    {
+      "id": "q97", "categoria": "staff", "norma": "10.1",
+      "pregunta": "Ves a alguien hacer trampas. ¿Cuál es la mejor forma de reportarlo?",
+      "opciones": ["Gritárselo por voz", "Con /report o un ticket, con un clip si puedes", "Publicarlo en el canal general", "Hacer trampas tú también"],
+      "correcta": 1,
+      "explicacion": "Se reporta por /report o ticket; un clip es la mejor prueba."
+    },
+    {
+      "id": "q98", "categoria": "staff", "norma": "10.2",
+      "pregunta": "¿Cuál es la sanción más grave?",
+      "opciones": ["Un aviso", "Una expulsión del servidor", "El baneo permanente", "Perder el dinero del personaje"],
+      "correcta": 2,
+      "explicacion": "Las sanciones van desde un aviso hasta el baneo permanente."
+    },
+    {
+      "id": "q99", "categoria": "staff", "norma": "10.2",
+      "pregunta": "Crees que un miembro del staff se ha equivocado al sancionarte. ¿Dónde lo planteas?",
+      "opciones": ["En el chat del juego", "En el canal general", "Por voz en mitad de una escena", "En un ticket de apelación"],
+      "correcta": 3,
+      "explicacion": "Las sanciones se apelan con un ticket, no en público."
+    },
+    {
+      "id": "q100", "categoria": "staff", "norma": "10.3",
+      "pregunta": "¿Puedes jugar con la cuenta de otra persona que ya tiene la whitelist?",
+      "opciones": ["No, la cuenta y la whitelist son personales", "Sí, si te deja", "Sí, si es de tu familia", "Sí, solo para probar"],
+      "correcta": 0,
+      "explicacion": "La cuenta y la whitelist no se comparten ni se prestan."
+    },
+    {
+      "id": "q101", "categoria": "staff", "norma": "10.3",
+      "pregunta": "Tu hermano también quiere jugar. ¿Qué debe hacer?",
+      "opciones": ["Usar tu cuenta", "Hacer el examen con su propia cuenta", "Entrar sin whitelist", "Turnarse contigo la cuenta"],
+      "correcta": 1,
+      "explicacion": "Cada jugador entra con su propia cuenta y su propio examen."
+    },
+    {
+      "id": "q102", "categoria": "staff", "norma": "10.1",
+      "pregunta": "Alguien rompe una norma en tu escena. ¿Debes parar la escena para discutirlo por voz?",
+      "opciones": ["Sí, siempre", "Sí, si estás enfadado", "No: terminas la escena y lo reportas después", "Sí, si hay mucha gente"],
+      "correcta": 2,
+      "explicacion": "Se termina la escena y se reporta después."
+    },
+    {
+      "id": "q103", "categoria": "staff", "norma": "1.2",
+      "pregunta": "No sabes si algo está permitido. ¿Qué haces?",
+      "opciones": ["Lo haces por si acaso", "Preguntas a la banda rival", "Lo haces y luego borras el clip", "Preguntas al staff con un ticket"],
+      "correcta": 3,
+      "explicacion": "Ante la duda, el staff decide: pregunta antes."
+    },
+    {
+      "id": "q104", "categoria": "conflictos", "norma": "6.3",
+      "pregunta": "¿Cuál de estos lugares NO es una zona segura?",
+      "opciones": ["El aparcamiento de un centro comercial", "El hospital", "Una comisaría", "El ayuntamiento"],
+      "correcta": 0,
+      "explicacion": "Las zonas seguras son el hospital, las comisarías y el ayuntamiento."
+    },
+    {
+      "id": "q105", "categoria": "comunicacion", "norma": "2.1",
+      "pregunta": "Quieres hablar de algo de fuera del juego con otro jugador. ¿Dónde es mejor hacerlo?",
+      "opciones": ["Por voz en mitad de una escena", "Por Discord, fuera del rol", "Gritando en la calle", "Por la radio de la policía"],
+      "correcta": 1,
+      "explicacion": "Lo OOC se habla fuera del rol, por ejemplo por Discord."
     }
   ]
 }
