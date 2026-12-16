@@ -4,6 +4,7 @@
 # Datos en ejecución (servidor, txAdmin, base de datos)
 serverdata/
 dbstore/
+backups/
 
 # Restos de herramientas
 i18n-staging/

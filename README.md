@@ -126,10 +126,36 @@ los archivos con sintaxis propia de FiveM (no estándar) se validan con la prueb
 | Ver logs | `docker logs -f fivem` |
 | Reiniciar solo el juego | txAdmin → **Restart** |
 | Parar / arrancar todo | `docker compose stop` / `docker compose start` |
-| Copia de seguridad | Copia `serverdata/` y `dbstore/` con los contenedores parados (o usa `mariadb-dump`) |
+| Copia de seguridad | Automática con `ops/backup.sh` (ver abajo) |
 | Cambiar de build de FXServer | Ver la cabecera del `Dockerfile` |
 
 Los contenedores tienen `restart: unless-stopped`: vuelven solos si se reinicia la máquina.
+
+### Copias de seguridad
+
+`ops/backup.sh` guarda en `backups/<fecha_hora>/` el volcado de la base de datos (`db.sql.gz`, sin parar el
+servidor) y la carpeta de txAdmin sin cachés (`serverdata.tar.gz`, unos 95 MB), con sumas SHA-256.
+Conserva **2 días**; si el disco pasa del 85 % o las copias superan 5 GB, solo **1 día**. Las copias solo
+las puede leer el usuario que las crea (contienen las cuentas de txAdmin).
+
+```bash
+# Programarla cada 6 horas (crontab -e del usuario que usa Docker):
+15 */6 * * * /ruta/al/repo/ops/backup.sh >> /ruta/al/repo/backups/backup.log 2>&1
+# Probar que la última copia se puede restaurar (no toca el servidor real):
+ops/restore-test.sh
+```
+
+Restaurar de verdad (sustituye el estado actual; haz antes una copia):
+
+```bash
+docker compose stop fivem
+zcat backups/<copia>/db.sql.gz | docker exec -i fivem-db sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD"'
+docker run --rm -v "$PWD/serverdata:/t" -v "$PWD/backups/<copia>:/b:ro" debian:bookworm-slim \
+  tar -xzf /b/serverdata.tar.gz -C /t
+docker compose start fivem
+```
+
+Las copias están en la misma máquina: protegen de errores y fallos de software, no de que se rompa el disco.
 
 > Si cambias `DB_PASSWORD` en `.env` cuando la base de datos ya existe, MariaDB **no** la cambia:
 > la contraseña se fija al crear `dbstore/` la primera vez.
