@@ -127,6 +127,6 @@ Los contenedores tienen `restart: unless-stopped`: vuelven solos si se reinicia 
 - [x] FXServer 38435 + txAdmin en Docker
 - [x] Qbox desplegado con MariaDB dedicada
 - [x] Traducción al español (idioma + 4 `es.json` + 97 textos del código)
-- [ ] Exponer a Internet (puerto 30120 en el router)
-- [ ] Whitelist / integración con Discord
-- [ ] Contenido propio (vehículos, ropa, interiores, trabajos)
+
+Lo siguiente (prueba en el juego, copias de seguridad, apertura a Internet, whitelist, Discord y contenido propio)
+está ordenado por fases en la [hoja de ruta](ROADMAP.md).
