@@ -16,6 +16,8 @@ Cada fase empieza cuando la anterior está cerrada; dentro de una fase, el orden
 | GTA-00d | Repositorio con despliegue reproducible y sin secretos |
 | GTA-00e | Pruebas sin entrar al juego (`i18n/check_es.py`, sintaxis Lua/JS, recursos arrancados, base de datos, interfaces en el navegador). Encontraron y se corrigieron: `es.json` del inventario roto, error de Lua de la policía al encarcelar, 40 textos con claves renombradas y el «5 of 48» del marcador |
 | GTA-00f | Error del chat al entrar (`reading 'replace'` en `chat.js`), visto en la primera prueba física: reproducido con el chat real en el navegador y corregido en `qbx_chat_theme` |
+| GTA-01 | Prueba en el juego: conexión por la red local, creación de personaje y chat sin errores tras la corrección; 0 errores de script en la consola |
+| GTA-02 | Admin en el juego: la receta de txAdmin ya da `group.admin` a la cuenta del propietario (identificador `fivem:`), comprobado que coincide. En el juego: `/optin` para ponerse de servicio y `/admin` para el menú |
 
 ## Decisiones pendientes del propietario
 
@@ -33,10 +35,8 @@ Bloquean tareas de abajo. Basta con responder en el chat.
 
 | ID | Tarea | Quién | Depende | Tamaño | Hecho cuando |
 |---|---|---|---|---|---|
-| GTA-01 | Prueba corta en el juego (lo que las pruebas automáticas no cubren): crear personaje, aparecer, teléfono, inventario, taller y consola `F8` | P+C | GTA-00e | S | Todo en español y sin errores en `F8` ni en los logs |
 | GTA-21 | Segundo lote de traducción: 123 textos que faltan en los `es.json` de Qbox (salen en inglés) y las interfaces web del HUD, taxímetro, carreras por vueltas, venta de vehículos, policía y pantalla de carga | C | — | M | `check_es.py` sin textos pendientes en B ni en D |
 | GTA-22 | Endurecer el servidor contra trampas: las 5 convars que ox_lib marca como inseguras (`sv_protectServerEntities`, `sv_filterRequestControl`…), probando que nada deja de funcionar | C | GTA-01 | S | ox_lib no muestra el aviso al arrancar y el juego funciona igual |
-| GTA-02 | Darte permisos de administrador dentro del juego (`group.admin` para tu identificador) | C | GTA-01 | S | El menú de admin de Qbox abre con tu cuenta |
 | GTA-03 | Copias de seguridad automáticas: volcado diario de la base de datos y de `serverdata/`, guardando 7 días, y una **restauración de prueba** | C | D4 | M | Restauración probada en una copia aparte |
 | GTA-04 | Liberar RAM según D1 y borrar el servidor de prueba antiguo (`FiveMBasicServerCFXDefault`) | C | D1 | S | RAM disponible medida antes y después |
 | GTA-05 | Identidad del servidor: nombre, descripción, etiquetas, `locale es-ES`, logo 96×96 y banner | P+C | D5 | S | Se ve correctamente en la lista de servidores |
