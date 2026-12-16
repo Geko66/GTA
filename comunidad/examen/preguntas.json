@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "estado": "borrador pendiente de aprobación del propietario",
+  "config": {
+    "preguntas_por_examen": 10,
+    "aciertos_para_aprobar": 8,
+    "horas_de_espera_si_suspende": 24,
+    "barajar_opciones": true
+  },
+  "preguntas": [
+    {
+      "id": "q01", "categoria": "conceptos", "norma": "2.2",
+      "pregunta": "¿Qué es el metagaming?",
+      "opciones": [
+        "Usar en el rol información que tu personaje no ha conseguido dentro del juego",
+        "Tener más de un personaje en el servidor",
+        "Hacer acciones imposibles para ganar un rol",
+        "Rolear sin micrófono"
+      ],
+      "correcta": 0,
+      "explicacion": "Metagaming es usar información OOC (streams, Discord, llamadas) dentro del rol."
+    },
+    {
+      "id": "q02", "categoria": "conceptos", "norma": "2.3",
+      "pregunta": "¿Qué es el powergaming?",
+      "opciones": [
+        "Jugar muchas horas seguidas",
+        "Forzar acciones irreales o imponer un resultado sin dejar reaccionar al otro",
+        "Tener un vehículo muy rápido",
+        "Pertenecer a una banda grande"
+      ],
+      "correcta": 1,
+      "explicacion": "Powergaming es forzar lo imposible o no dar al otro la oportunidad de responder."
+    },
+    {
+      "id": "q03", "categoria": "conceptos", "norma": "2.2",
+      "pregunta": "Un amigo te cuenta por Discord dónde se esconde alguien a quien tu personaje busca. ¿Qué haces?",
+      "opciones": [
+        "Vas directo a buscarlo",
+        "Se lo cuentas a tu banda dentro del juego",
+        "Ignoras esa información: tu personaje no la conoce",
+        "Lo usas solo si nadie se entera"
+      ],
+      "correcta": 2,
+      "explicacion": "La información obtenida fuera del juego no se usa en el rol: sería metagaming."
+    },
+    {
+      "id": "q04", "categoria": "conceptos", "norma": "2.1",
+      "pregunta": "¿Qué significa estar «IC»?",
+      "opciones": [
+        "Estar inactivo en el juego",
+        "Estar conectado a Discord",
+        "Estar fuera del personaje",
+        "Estar dentro del personaje"
+      ],
+      "correcta": 3,
+      "explicacion": "IC (in character) es todo lo que vive y sabe tu personaje."
+    },
+    {
+      "id": "q05", "categoria": "conceptos", "norma": "2.2",
+      "pregunta": "Viendo el directo de otro jugador descubres dónde guarda su dinero. ¿Puede tu personaje usarlo?",
+      "opciones": [
+        "No, sería metagaming",
+        "Sí, si esperas un día",
+        "Sí, si se lo cuentas antes a otro personaje",
+        "Sí, porque el directo es público"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo visto en un stream es información OOC: tu personaje no la tiene."
+    },
+    {
+      "id": "q06", "categoria": "conceptos", "norma": "2.3",
+      "pregunta": "¿Cuál de estas acciones es powergaming?",
+      "opciones": [
+        "/me se acerca despacio con las manos en alto",
+        "/me le quita el arma y lo deja inconsciente, sin opción a reaccionar",
+        "Decir por voz que vas a llamar a la policía",
+        "Pedir un taxi por teléfono"
+      ],
+      "correcta": 1,
+      "explicacion": "Imponer el resultado de una acción sin dar oportunidad de reaccionar es powergaming."
+    },
+    {
+      "id": "q07", "categoria": "personaje", "norma": "3.1",
+      "pregunta": "¿Cuál de estos nombres de personaje es válido?",
+      "opciones": [
+        "xX_Killer_Xx",
+        "Tom Cruise",
+        "Lucía Ferrer Molina",
+        "Pedro Picapiedra"
+      ],
+      "correcta": 2,
+      "explicacion": "Nombre y apellidos realistas, sin famosos, personajes de ficción ni nombres de broma."
+    },
+    {
+      "id": "q08", "categoria": "personaje", "norma": "3.2",
+      "pregunta": "¿Puedes interpretar a un famoso o a un streamer real?",
+      "opciones": [
+        "Sí, si te pareces físicamente",
+        "Sí, si es un personaje gracioso",
+        "Sí, con su permiso por Discord",
+        "No, no se interpreta a personas reales"
+      ],
+      "correcta": 3,
+      "explicacion": "No se puede interpretar a personas reales ni hacerse pasar por otro jugador."
+    },
+    {
+      "id": "q09", "categoria": "personaje", "norma": "1.3",
+      "pregunta": "¿Qué edad mínima hay que tener para jugar en el servidor?",
+      "opciones": [
+        "18 años",
+        "13 años",
+        "16 años",
+        "No hay edad mínima"
+      ],
+      "correcta": 0,
+      "explicacion": "La edad mínima es 18 años: GTA V es un juego PEGI 18."
+    },
+    {
+      "id": "q10", "categoria": "valorar_vida", "norma": "4.1",
+      "pregunta": "Dos personas te apuntan con pistolas y tú vas desarmado. ¿Qué haces?",
+      "opciones": [
+        "Echas a correr en zigzag",
+        "Obedeces y roleas el miedo",
+        "Les insultas para provocarles",
+        "Te desconectas del servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Tu personaje valora su vida: en clara desventaja, obedece."
+    },
+    {
+      "id": "q11", "categoria": "valorar_vida", "norma": "4.1",
+      "pregunta": "Rodeado por cuatro policías que te apuntan, sacas un arma para escapar. ¿Qué norma incumples?",
+      "opciones": [
+        "Metagaming",
+        "Conducción realista",
+        "Valorar la vida",
+        "Ninguna, es parte del rol"
+      ],
+      "correcta": 2,
+      "explicacion": "Nadie que quiera seguir vivo se enfrenta así a una desventaja tan clara."
+    },
+    {
+      "id": "q12", "categoria": "valorar_vida", "norma": "4.2",
+      "pregunta": "¿Puede un amigo ofrecerse como rehén para facilitar tu atraco?",
+      "opciones": [
+        "Sí, si es de otra banda",
+        "Sí, si la policía no se entera",
+        "Sí, si lo avisáis por /ooc",
+        "No, los rehenes pactados están prohibidos"
+      ],
+      "correcta": 3,
+      "explicacion": "Los rehenes deben ser reales, nunca un compañero que se presta."
+    },
+    {
+      "id": "q13", "categoria": "muerte", "norma": "5.2",
+      "pregunta": "Mueres y reapareces en el hospital sin que te reanimen. ¿Qué recuerda tu personaje?",
+      "opciones": [
+        "Nada del rol que le llevó a morir: ni quién le atacó ni por qué",
+        "Todo, con detalle",
+        "Solo la cara de quien le atacó",
+        "Lo que le cuenten sus amigos por Discord"
+      ],
+      "correcta": 0,
+      "explicacion": "Al reaparecer olvidas el rol que te llevó a la muerte (NLR)."
+    },
+    {
+      "id": "q14", "categoria": "muerte", "norma": "5.2",
+      "pregunta": "Acabas de reaparecer en el hospital. ¿Puedes volver a la zona donde moriste?",
+      "opciones": [
+        "Sí, enseguida, para recuperar tus cosas",
+        "No durante 30 minutos, y nunca para vengarte",
+        "Sí, si vas con amigos",
+        "Sí, si llevas otro coche"
+      ],
+      "correcta": 1,
+      "explicacion": "No se vuelve a la zona del conflicto en 30 minutos ni se busca venganza de lo olvidado."
+    },
+    {
+      "id": "q15", "categoria": "muerte", "norma": "5.3",
+      "pregunta": "¿Qué hace falta para la muerte permanente (CK) del personaje de otro jugador?",
+      "opciones": [
+        "Matarlo tres veces seguidas",
+        "Que tu banda lo decida",
+        "La aprobación del staff mediante un ticket",
+        "Nada, se puede hacer en cualquier rol"
+      ],
+      "correcta": 2,
+      "explicacion": "La muerte permanente necesita aprobación del staff, salvo que la pida el dueño del personaje."
+    },
+    {
+      "id": "q16", "categoria": "muerte", "norma": "5.1",
+      "pregunta": "Los servicios médicos te reaniman tras quedar inconsciente. ¿Qué recuerdas?",
+      "opciones": [
+        "Nada de las últimas horas",
+        "Solo tu nombre",
+        "Solo lo que te cuente el médico",
+        "Lo ocurrido hasta el momento en que quedaste inconsciente"
+      ],
+      "correcta": 3,
+      "explicacion": "Si te reaniman, recuerdas lo ocurrido hasta perder el conocimiento."
+    },
+    {
+      "id": "q17", "categoria": "conflictos", "norma": "6.2",
+      "pregunta": "¿Qué es el RDM?",
+      "opciones": [
+        "Matar o herir a alguien sin un rol que lo justifique",
+        "Robar un coche aparcado",
+        "Rolear con un personaje muy agresivo",
+        "Reaparecer en el hospital"
+      ],
+      "correcta": 0,
+      "explicacion": "RDM es atacar sin rol previo. Está prohibido."
+    },
+    {
+      "id": "q18", "categoria": "conflictos", "norma": "6.2",
+      "pregunta": "¿Qué es el VDM?",
+      "opciones": [
+        "Vender drogas en la calle",
+        "Usar un vehículo como arma sin rol, por ejemplo atropellando a propósito",
+        "Conducir sin carné",
+        "Aparcar en doble fila"
+      ],
+      "correcta": 1,
+      "explicacion": "VDM es usar el vehículo como arma sin rol. Está prohibido."
+    },
+    {
+      "id": "q19", "categoria": "conflictos", "norma": "6.3",
+      "pregunta": "¿En cuál de estos lugares está prohibido iniciar un robo o un tiroteo?",
+      "opciones": [
+        "Una gasolinera",
+        "El puerto",
+        "El hospital",
+        "Una carretera de montaña"
+      ],
+      "correcta": 2,
+      "explicacion": "Hospital, comisarías y ayuntamiento son zonas seguras."
+    },
+    {
+      "id": "q20", "categoria": "conflictos", "norma": "6.1",
+      "pregunta": "¿Qué debe ocurrir antes de disparar a alguien en un conflicto?",
+      "opciones": [
+        "Nada, si llevas un arma mejor",
+        "Avisarle por /ooc",
+        "Que sea de noche",
+        "Un rol previo claro y la oportunidad de que reaccione"
+      ],
+      "correcta": 3,
+      "explicacion": "La violencia necesita un rol previo y dar al otro opción de reaccionar."
+    },
+    {
+      "id": "q21", "categoria": "conflictos", "norma": "6.4",
+      "pregunta": "Un médico está atendiendo a un herido. ¿Puedes secuestrarlo para quedarte con su equipo?",
+      "opciones": [
+        "No, salvo con un rol aprobado por el staff",
+        "Sí, si va solo",
+        "Sí, si llevas la cara tapada",
+        "Sí, si es de noche"
+      ],
+      "correcta": 0,
+      "explicacion": "Los servicios de emergencia de servicio no se atacan ni se roban sin rol aprobado."
+    },
+    {
+      "id": "q22", "categoria": "conflictos", "norma": "6.5",
+      "pregunta": "Quieres atracar el banco, pero no hay suficientes policías conectados. ¿Qué haces?",
+      "opciones": [
+        "Lo atracas igual: es más fácil",
+        "Esperas a que haya el mínimo de policías de servicio",
+        "Pides a un amigo que se ponga de policía un momento",
+        "Buscas un error del juego para saltarte el límite"
+      ],
+      "correcta": 1,
+      "explicacion": "Los atracos necesitan un mínimo de policías; si no los hay, se espera."
+    },
+    {
+      "id": "q23", "categoria": "conduccion", "norma": "8.1",
+      "pregunta": "¿Está permitido bajar un monte rocoso a 150 km/h con un deportivo para huir?",
+      "opciones": [
+        "Sí, si te persigue la policía",
+        "Sí, si el coche aguanta",
+        "No, la conducción debe ser realista",
+        "Sí, si es tu coche"
+      ],
+      "correcta": 2,
+      "explicacion": "Conduce como lo haría una persona real con ese vehículo."
+    },
+    {
+      "id": "q24", "categoria": "conduccion", "norma": "8.2",
+      "pregunta": "Te van a detener y sales del juego para evitarlo. ¿Cómo se llama eso?",
+      "opciones": [
+        "Metagaming",
+        "Powergaming",
+        "NLR",
+        "Combat logging, y está prohibido"
+      ],
+      "correcta": 3,
+      "explicacion": "Desconectarse para evitar un rol es combat logging."
+    },
+    {
+      "id": "q25", "categoria": "conduccion", "norma": "8.1",
+      "pregunta": "Tienes un choque fuerte con el coche. ¿Qué haces después?",
+      "opciones": [
+        "Rolear los daños y las heridas",
+        "Seguir como si nada",
+        "Salir del juego y volver a entrar",
+        "Reparar el coche con un comando"
+      ],
+      "correcta": 0,
+      "explicacion": "Después de un choque fuerte se rolean los daños y las heridas."
+    },
+    {
+      "id": "q26", "categoria": "comunicacion", "norma": "7.1",
+      "pregunta": "¿Qué comando usas para describir una acción de tu personaje que la voz no muestra?",
+      "opciones": [
+        "/ooc",
+        "/me",
+        "/report",
+        "/help"
+      ],
+      "correcta": 1,
+      "explicacion": "/me describe gestos y acciones de tu personaje."
+    },
+    {
+      "id": "q27", "categoria": "comunicacion", "norma": "7.2",
+      "pregunta": "¿Para qué sirve el chat /ooc?",
+      "opciones": [
+        "Para hablar de cualquier cosa en todo momento",
+        "Para amenazar a otros personajes",
+        "Para dudas breves fuera del personaje",
+        "Para anunciar tus robos"
+      ],
+      "correcta": 2,
+      "explicacion": "/ooc es solo para dudas breves fuera del personaje."
+    },
+    {
+      "id": "q28", "categoria": "comunicacion", "norma": "7.2",
+      "pregunta": "Tienes un problema técnico en mitad de un rol. ¿Qué haces?",
+      "opciones": [
+        "Lo explicas a gritos por voz a todos",
+        "Te desconectas sin avisar",
+        "Dejas el rol y te vas",
+        "Usas /report o un ticket y mantienes el rol mientras puedas"
+      ],
+      "correcta": 3,
+      "explicacion": "Los problemas técnicos se comunican por /report o ticket, sin romper la escena."
+    },
+    {
+      "id": "q29", "categoria": "comunicacion", "norma": "7.3",
+      "pregunta": "¿Está permitido el rol de violencia sexual?",
+      "opciones": [
+        "No, nunca",
+        "Sí, si todos aceptan",
+        "Sí, en zonas privadas",
+        "Sí, si es parte de una historia"
+      ],
+      "correcta": 0,
+      "explicacion": "El rol de violencia sexual está prohibido siempre."
+    },
+    {
+      "id": "q30", "categoria": "comunicacion", "norma": "7.3",
+      "pregunta": "¿Se permiten insultos racistas u homófobos si es «en personaje»?",
+      "opciones": [
+        "Sí, porque es IC",
+        "No, nunca",
+        "Sí, si tu personaje es malo",
+        "Sí, en tono de broma"
+      ],
+      "correcta": 1,
+      "explicacion": "La discriminación está prohibida siempre, también dentro del personaje."
+    },
+    {
+      "id": "q31", "categoria": "staff", "norma": "9.2",
+      "pregunta": "Encuentras un error del juego que duplica el dinero. ¿Qué haces?",
+      "opciones": [
+        "Lo usas una sola vez",
+        "Se lo cuentas a tu banda",
+        "No lo usas y lo reportas por ticket",
+        "Lo usas hasta que lo arreglen"
+      ],
+      "correcta": 2,
+      "explicacion": "Los errores que dan ventaja no se usan: se reportan."
+    },
+    {
+      "id": "q32", "categoria": "staff", "norma": "10.1",
+      "pregunta": "¿Cómo avisas al staff desde dentro del juego?",
+      "opciones": [
+        "Con /ooc",
+        "Gritando por voz",
+        "Con /me",
+        "Con /report"
+      ],
+      "correcta": 3,
+      "explicacion": "Dentro del juego se usa /report; en Discord, un ticket en #soporte."
+    },
+    {
+      "id": "q33", "categoria": "staff", "norma": "10.2",
+      "pregunta": "No estás de acuerdo con una sanción que te han puesto. ¿Qué haces?",
+      "opciones": [
+        "Abres un ticket de apelación en Discord",
+        "Lo discutes en el canal general",
+        "Te quejas por voz dentro del juego",
+        "Te creas otra cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Las sanciones se apelan con un ticket, nunca en público."
+    },
+    {
+      "id": "q34", "categoria": "staff", "norma": "10.1",
+      "pregunta": "Otro jugador rompe una norma durante tu rol. ¿Qué haces?",
+      "opciones": [
+        "Le gritas por voz que está rompiendo la norma",
+        "Terminas la escena y lo reportas después, con un clip si puedes",
+        "Te desconectas en señal de protesta",
+        "Rompes tú también otra norma para compensar"
+      ],
+      "correcta": 1,
+      "explicacion": "Se termina la escena y se reporta después; un clip es la mejor prueba."
+    },
+    {
+      "id": "q35", "categoria": "staff", "norma": "10.3",
+      "pregunta": "¿Puedes prestar tu cuenta con whitelist a un amigo que aún no ha aprobado?",
+      "opciones": [
+        "Sí, si es de confianza",
+        "Sí, solo un día",
+        "No, la cuenta y la whitelist son personales",
+        "Sí, si le explicas la normativa"
+      ],
+      "correcta": 2,
+      "explicacion": "La cuenta y la whitelist no se comparten ni se prestan."
+    },
+    {
+      "id": "q36", "categoria": "staff", "norma": "1.2",
+      "pregunta": "Te encuentras en una situación que la normativa no recoge. ¿Qué haces?",
+      "opciones": [
+        "Lo que más te beneficie",
+        "Lo que diga la mayoría de jugadores",
+        "Nada: si no está escrito, no hay normas",
+        "Actuar con sentido común; en caso de duda decide el staff"
+      ],
+      "correcta": 3,
+      "explicacion": "Ante lo no previsto: sentido común, y el staff tiene la última palabra."
+    },
+    {
+      "id": "q37", "categoria": "staff", "norma": "10.1",
+      "pregunta": "¿Qué prueba ayuda más al staff a revisar un reporte?",
+      "opciones": [
+        "Un clip de vídeo de lo ocurrido",
+        "Que muchos amigos digan que es verdad",
+        "Un mensaje enfadado en el canal general",
+        "Nada, basta con tu palabra"
+      ],
+      "correcta": 0,
+      "explicacion": "Un clip de vídeo es la mejor prueba para un reporte."
+    },
+    {
+      "id": "q38", "categoria": "staff", "norma": "9.1",
+      "pregunta": "¿Se permite usar una macro que dispara o recoge objetos automáticamente?",
+      "opciones": [
+        "Sí, si no la ve nadie",
+        "No, las trampas y macros que dan ventaja están prohibidas",
+        "Sí, solo para trabajos legales",
+        "Sí, si todo tu grupo la usa"
+      ],
+      "correcta": 1,
+      "explicacion": "Programas de trampas, macros y modificaciones que dan ventaja están prohibidos."
+    },
+    {
+      "id": "q39", "categoria": "conceptos", "norma": "1.1",
+      "pregunta": "¿Cuál es el objetivo del roleplay en el servidor?",
+      "opciones": [
+        "Ganar todos los enfrentamientos",
+        "Conseguir dinero lo más rápido posible",
+        "Que la historia sea buena para todos los que participan",
+        "Tener el personaje más fuerte"
+      ],
+      "correcta": 2,
+      "explicacion": "Se rolea para construir una buena historia entre todos, no para ganar."
+    }
+  ]
+}
