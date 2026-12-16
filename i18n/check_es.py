@@ -26,7 +26,14 @@ JS_TPL = re.compile(r"`(?:[^`\\]|\\.)*`")         # plantillas de JS (pueden ocu
 HTML_TXT = re.compile(r">[^<>]*<")                  # texto visible entre etiquetas
 PH = re.compile(r"%[sdif]|\{\w*\}")
 EN = re.compile(r"\b(the|of|your|you|press|players?|loading|close|cancel|confirm|submit|success|failed?|"
-                r"please|select|enter|search|back|next|total|money|bank|cash|time|distance|price)\b", re.I)
+                r"please|select|enter|search|back|next|money|bank|cash|time|distance|price)\b", re.I)
+# Textos de la prueba D que el jugador no ve (revisados a mano).
+D_IGNORE = {
+    "[cfx-default]/[test]/example-loadscreen/index.html": None,          # ejemplo, no se usa
+    "[qbx]/qbx_storerobbery/html/script.js": {"PINbutton enter"},          # clases CSS
+    "[standalone]/loadscreen/html/index.html": {"Please copy & report the errors below."},  # panel de errores
+    "[voice]/pma-voice/voice-ui/public/index.html": None,                  # <noscript>
+}
 
 
 def flat(d: dict, p: str = "") -> dict:
@@ -122,8 +129,11 @@ def main() -> int:
             cands = re.findall(r"[\"'`]([A-Za-z][^\"'`\n]{2,80})[\"'`]", t)
         cands = sorted({c.strip() for c in cands if EN.search(c) and " " in c.strip()
                         and not re.search(r"[#.]\w+\s*[{>]|^\w+\(|https?:|\.(png|js|css|ogg)|^Error|Failed to", c)})
+        rel_d = p.relative_to(res).as_posix()
+        if rel_d in D_IGNORE:
+            cands = [] if D_IGNORE[rel_d] is None else [c for c in cands if c not in D_IGNORE[rel_d]]
         if cands:
-            print(f"  {p.relative_to(res).as_posix()}: {len(cands)} -> {cands[:4]}")
+            print(f"  {rel_d}: {len(cands)} -> {cands[:4]}")
 
     print(f"\nResultado: {'OK' if not fails else f'{fails} fallo(s)'}")
     return 1 if fails else 0

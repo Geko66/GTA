@@ -18,6 +18,8 @@ Cada fase empieza cuando la anterior está cerrada; dentro de una fase, el orden
 | GTA-00f | Error del chat al entrar (`reading 'replace'` en `chat.js`), visto en la primera prueba física: reproducido con el chat real en el navegador y corregido en `qbx_chat_theme` |
 | GTA-01 | Prueba en el juego: conexión por la red local, creación de personaje y chat sin errores tras la corrección; 0 errores de script en la consola |
 | GTA-02 | Admin en el juego: la receta de txAdmin ya da `group.admin` a la cuenta del propietario (identificador `fivem:`), comprobado que coincide. En el juego: `/optin` para ponerse de servicio y `/admin` para el menú |
+| GTA-21 | Segundo lote de traducción: 123 textos que faltaban en los `es.json` y ~120 de interfaces web (HUD, carreras, taxímetro, venta de vehículos, policía, pantalla de carga). `check_es.py`: 0 textos en inglés en B y D |
+| GTA-22 | Anti-trampas: activados `sv_filterRequestControl 2` y `sv_enableNetworkedSounds false` (ningún recurso los necesita, comprobado en el código). Descartado `sv_stateBagStrictMode` (rompería pma-voice). Los dos sin documentar pasan a GTA-09 |
 
 ## Decisiones pendientes del propietario
 
@@ -35,8 +37,6 @@ Bloquean tareas de abajo. Basta con responder en el chat.
 
 | ID | Tarea | Quién | Depende | Tamaño | Hecho cuando |
 |---|---|---|---|---|---|
-| GTA-21 | Segundo lote de traducción: 123 textos que faltan en los `es.json` de Qbox (salen en inglés) y las interfaces web del HUD, taxímetro, carreras por vueltas, venta de vehículos, policía y pantalla de carga | C | — | M | `check_es.py` sin textos pendientes en B ni en D |
-| GTA-22 | Endurecer el servidor contra trampas: las 5 convars que ox_lib marca como inseguras (`sv_protectServerEntities`, `sv_filterRequestControl`…), probando que nada deja de funcionar | C | GTA-01 | S | ox_lib no muestra el aviso al arrancar y el juego funciona igual |
 | GTA-03 | Copias de seguridad automáticas: volcado diario de la base de datos y de `serverdata/`, guardando 7 días, y una **restauración de prueba** | C | D4 | M | Restauración probada en una copia aparte |
 | GTA-04 | Liberar RAM según D1 y borrar el servidor de prueba antiguo (`FiveMBasicServerCFXDefault`) | C | D1 | S | RAM disponible medida antes y después |
 | GTA-05 | Identidad del servidor: nombre, descripción, etiquetas, `locale es-ES`, logo 96×96 y banner | P+C | D5 | S | Se ve correctamente en la lista de servidores |
@@ -48,7 +48,7 @@ Bloquean tareas de abajo. Basta con responder en el chat.
 | GTA-06 | Activar la whitelist elegida en D2 en txAdmin | C | D2 | S | Una cuenta no aprobada es rechazada |
 | GTA-07 | Redirigir en el router **solo el 30120 TCP y UDP** a la máquina. El 40120 (txAdmin) no se abre nunca | P | Fase 1 (incluida GTA-22) | S | Conexión desde fuera de casa (por ejemplo, con datos móviles) |
 | GTA-08 | Dirección estable: enlace `cfx.re/join/…` de la lista de servidores (no hace falta dar la IP) o un DNS dinámico si la IP cambia | C | GTA-07 | S | Se entra con el enlace aunque cambie la IP |
-| GTA-09 | Prueba con 2-3 amigos: medir RAM, CPU y tick (`resmon`, rendimiento de txAdmin) y ajustar las plazas según D3 | P+C | GTA-07 | M | Sin tirones con los jugadores de la prueba; límite de plazas fijado con datos |
+| GTA-09 | Prueba con 2-3 amigos: medir RAM, CPU y tick (`resmon`, rendimiento de txAdmin) y ajustar las plazas según D3. Probar también `sv_protectServerEntities true` y `sv_enableNetworkedScriptEntityStates false` (garajes, llaves, concesionario, grúa) | P+C | GTA-07 | M | Sin tirones con los jugadores de la prueba; límite de plazas fijado con datos; las dos convars activadas o descartadas con motivo |
 
 ## Fase 3 — Comunidad y gestión
 
