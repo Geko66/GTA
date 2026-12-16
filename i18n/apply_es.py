@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Aplica la traducción al español a un servidor Qbox desplegado con txAdmin.
 
-Hace tres cosas:
+Hace cuatro cosas:
   1. Pone el idioma en español en ox.cfg y server.cfg (ox:locale, qb_locale,
      illenium-appearance:locale).
   2. Copia los es.json de i18n/locales/ a los recursos que no traen español.
   3. Traduce los textos que algunos recursos tienen escritos en el código
      (carreras, marcador, minijuegos, menú de clima, teléfono NPWD...).
+  4. Corrige los es.json que trae Qbox: JSON roto, claves renombradas y
+     marcadores %s que no coinciden con el inglés.
 
 Es idempotente: lo ya traducido se deja como está. Si un recurso se actualizó y
 alguna cadena ya no existe, ese archivo NO se modifica y se avisa (nada a medias).
@@ -91,6 +93,7 @@ CODE = {
     ],
     "[qbx]/qbx_scoreboard/html/app.js": [
         (RAW, "<p>Total Players</p>", "<p>Jugadores totales</p>"),
+        (RAW, '" of "', '" de "'),  # contador "5 of 48"
     ],
     "[standalone]/safecracker/client.lua": [
         (Q, "Safe opened..", "Caja fuerte abierta."),
@@ -176,6 +179,77 @@ CODE = {
         (RAW, '"defaultLanguage": "en"', '"defaultLanguage": "es"'),
     ],
 }
+
+
+# Correcciones a los es.json que trae Qbox (detectadas con i18n/check_es.py):
+# claves renombradas en el código que el es.json no tenía, y textos que rompían el formato.
+# Un {} vacío solo repara el JSON (comas sobrantes).
+LOCALE_KEYS: dict[str, dict[str, str]] = {
+    "[ox]/ox_inventory": {},
+    "[qbx]/qbx_bankrobbery": {"general.break_safe_open_option_target": "Forzar la caja fuerte"},
+    "[qbx]/qbx_garbagejob": {"error.cancel": "Cancelado"},
+    "[qbx]/qbx_police": {
+        # el original en español tenía tres %s y el código pasa uno: error de Lua al encarcelar
+        "info.sent_jail_for": "Has enviado a la persona a prisión durante %s meses",
+        "commands.fine": "Multar a un jugador cercano (solo policía)",
+        "error.fine_payment_failed": "El pago de la multa ha fallado; se ha devuelto el dinero al ciudadano",
+        "error.in_vehicle": "No puedes hacerlo dentro de un vehículo",
+        "error.insufficient_funds": "El jugador no tiene fondos suficientes",
+        "error.invalid_fine": "Los datos de la multa no son válidos",
+        "error.no_rob": "Esta persona no está esposada, muerta ni con las manos en alto",
+        "error.player_not_found": "Jugador no encontrado",
+        "error.target_too_far": "El objetivo está demasiado lejos",
+        "error.vehicle_flag": "El vehículo ya está marcado",
+        "info.evidence": "[E] - Pruebas",
+        "info.fine_amount": "Importe de la multa ($)",
+        "info.fine_title": "Poner multa",
+        "info.grab_veh": "[E] - Garaje de vehículos",
+        "info.law_placeholder": "p. ej., exceso de velocidad, saltarse un semáforo en rojo",
+        "info.law_violated": "Ley o infracción cometida",
+        "info.notes_placeholder": "Detalles adicionales de la infracción...",
+        "info.officer_notes": "Notas del agente (opcional)",
+        "info.plate_triggered": "Un vehículo con matrícula %s ha sido detectado en %s por el radar n.º %s",
+        "info.plate_triggered_blip": "Vehículo detectado por el radar n.º %s",
+        "info.searched_success": "Has terminado de registrar a esta persona",
+        "info.select_citizen": "Seleccionar ciudadano",
+        "success.escapedcuff": "¡Te has soltado de las esposas!",
+        "success.fine_issued": "Te han multado con $%d por: %s, agente %s (%s)",
+        "success.fine_sent": "Has multado a %s con $%d",
+    },
+    "[qbx]/qbx_scrapyard": {
+        "error.scrap_owned": "No puedes desguazar vehículos que pertenecen a jugadores.",
+        "error.scrap_vehicle": "Ahora mismo no puedes desguazar vehículos",
+        "text.scrap_vehicle": "Desguazando vehículo",
+    },
+    "[qbx]/qbx_taxijob": {"info.request_taxi_target": "Pedir un taxi"},
+    "[qbx]/qbx_vehiclekeys": {
+        "addcom.removekeys_id": "id",
+        "addcom.removekeys_id_help": "ID del jugador",
+        "addcom.removekeys_plate": "matrícula",
+        "addcom.removekeys_plate_help": "Matrícula",
+        "info.search_keys": "Buscar las llaves del vehículo",
+        "notify.keys_removed": "¡Has perdido las llaves del vehículo!",
+        "notify.not_optin": "No estás de servicio como administrador. (/optin para activarlo)",
+        "notify.require_on_duty": "Este vehículo es solo para personal de servicio.",
+    },
+    "[standalone]/scully_emotemenu": {"hold_to_group_emote": " - Mantén G y selecciona para un emote en grupo"},
+    "[standalone]/Renewed-Banking": {"existing_account": "${renewed_banking} La cuenta %s ya existe"},
+}
+
+
+def set_key(d: dict, flat_key: str, value: str) -> bool:
+    """Pone una clave con puntos (a.b.c) en el JSON anidado. Devuelve True si cambia algo."""
+    if flat_key in d and not isinstance(d[flat_key], dict):
+        node, last = d, flat_key
+    else:
+        *path, last = flat_key.split(".")
+        node = d
+        for p in path:
+            node = node.setdefault(p, {})
+    if node.get(last) == value:
+        return False
+    node[last] = value
+    return True
 
 
 def count(text: str, mode: str, s: str) -> int:
@@ -303,6 +377,32 @@ def main() -> int:
             json.loads(text)
         w.write(rel, text); total += n
         print(f"  traducido    {rel_res} ({n} textos)")
+
+    print("\n== 4. Correcciones en los es.json de Qbox ==")
+    for rel_res, keys in LOCALE_KEYS.items():
+        rel = f"resources/{rel_res}/locales/es.json"
+        p = server / rel
+        if not p.exists():
+            print(f"  no instalado {rel_res}"); continue
+        orig = p.read_text(encoding="utf-8")
+        text, repaired = orig, False
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            text = re.sub(r",(\s*[}\]])", r"\1", text)  # comas sobrantes antes de } o ]
+            try:
+                data = json.loads(text)
+            except json.JSONDecodeError as exc:
+                print(f"  AVISO  {rel_res}: es.json no válido y no se puede reparar ({exc})"); problems += 1; continue
+            repaired = True
+        changed = sum(set_key(data, k, v) for k, v in keys.items())
+        if changed:
+            indent = 4 if re.search(r'^ {4}"', orig, re.M) else 2
+            text = json.dumps(data, ensure_ascii=False, indent=indent) + "\n"
+        if not changed and not repaired:
+            print(f"  ya corregido {rel_res}"); continue
+        w.write(rel, text); total += changed
+        print(f"  corregido    {rel_res} ({'JSON reparado, ' if repaired else ''}{changed} textos)")
 
     print(f"\nHecho. Textos traducidos ahora: {total}. Avisos: {problems}.")
     if not a.dry_run:

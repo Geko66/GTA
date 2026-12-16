@@ -68,8 +68,10 @@ textos escritos directamente en el código. `i18n/apply_es.py` lo deja todo en e
 
 1. Pone el idioma: `ox:locale "es"`, `qb_locale "es"` e `illenium-appearance:locale "es-ES"`.
 2. Añade `es.json` a `qbx_customs`, `qbx_spawn`, `npwd_qbx_garages` y `npwd_qbx_mail`.
-3. Traduce los textos del código (97): carreras callejeras, marcador, caja fuerte, hackeo,
+3. Traduce los textos del código (98): carreras callejeras, marcador, caja fuerte, hackeo,
    ultra-voltlab, DNI, prismáticos, mensajes del chat, menú de clima y hora, y el idioma del teléfono NPWD.
+4. Corrige los `es.json` que trae Qbox (41 textos en 9 recursos): el del inventario no era JSON válido,
+   el de la policía tenía un `%s` de más que daba error al encarcelar, y varios tenían claves renombradas.
 
 La carpeta del servidor la crea txAdmin dentro de `serverdata/` (por ejemplo `serverdata/Qbox_XXXX.base`):
 
@@ -88,6 +90,25 @@ python3 i18n/apply_es.py serverdata/Qbox_XXXX.base --container fivem
 - Antes de modificar un archivo guarda el original en `<servidor>/i18n-backup/`.
 - No traduce mensajes de consola ni los códigos internos que intercambian los recursos
   (por ejemplo, los resultados de ultra-voltlab que lee `qbx_jewelery`), para no romper nada.
+
+### Pruebas sin entrar al juego
+
+El cliente de FiveM necesita GTA V y una cuenta de Rockstar, así que no se puede automatizar una partida.
+Lo demás se prueba con `i18n/check_es.py` (ejecútalo después de `apply_es.py` y tras cada actualización):
+
+```bash
+python3 i18n/check_es.py serverdata/Qbox_XXXX.base
+```
+
+| Prueba | Qué comprueba |
+|---|---|
+| A | Los archivos traducidos solo cambian texto, no código (comparando con `i18n-backup/`) |
+| B | Cada `es.json` es JSON válido y tiene los mismos `%s` que su `en.json`; cuenta los textos que faltan (salen en inglés) |
+| C | Ningún recurso con traducciones se queda sin español |
+| D | Lista orientativa de interfaces web (HTML/JS) con textos en inglés |
+
+La sintaxis Lua y JS se comprueba con `luac5.4 -p` y `node --check` dentro de un contenedor desechable:
+los archivos con sintaxis propia de FiveM (no estándar) se validan con la prueba A.
 
 ## Operación
 
@@ -126,7 +147,8 @@ Los contenedores tienen `restart: unless-stopped`: vuelven solos si se reinicia 
 
 - [x] FXServer 38435 + txAdmin en Docker
 - [x] Qbox desplegado con MariaDB dedicada
-- [x] Traducción al español (idioma + 4 `es.json` + 97 textos del código)
+- [x] Traducción al español (idioma + 4 `es.json` + 98 textos del código + 41 correcciones de Qbox)
+- [x] Pruebas automáticas de la traducción (`i18n/check_es.py`), en verde
 
 Lo siguiente (prueba en el juego, copias de seguridad, apertura a Internet, whitelist, Discord y contenido propio)
 está ordenado por fases en la [hoja de ruta](ROADMAP.md).

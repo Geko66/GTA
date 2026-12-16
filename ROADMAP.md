@@ -12,8 +12,9 @@ Cada fase empieza cuando la anterior está cerrada; dentro de una fase, el orden
 |---|---|
 | GTA-00a | FXServer 38435 + txAdmin en Docker, con datos en volumen y reinicio automático |
 | GTA-00b | Qbox desplegado con MariaDB dedicada (sin puertos expuestos) |
-| GTA-00c | Traducción al español: idioma, 4 `es.json` y 97 textos del código (`i18n/apply_es.py`) |
+| GTA-00c | Traducción al español: idioma, 4 `es.json` y 98 textos del código (`i18n/apply_es.py`) |
 | GTA-00d | Repositorio con despliegue reproducible y sin secretos |
+| GTA-00e | Pruebas sin entrar al juego (`i18n/check_es.py`, sintaxis Lua/JS, recursos arrancados, base de datos, interfaces en el navegador). Encontraron y se corrigieron: `es.json` del inventario roto, error de Lua de la policía al encarcelar, 40 textos con claves renombradas y el «5 of 48» del marcador |
 
 ## Decisiones pendientes del propietario
 
@@ -31,7 +32,9 @@ Bloquean tareas de abajo. Basta con responder en el chat.
 
 | ID | Tarea | Quién | Depende | Tamaño | Hecho cuando |
 |---|---|---|---|---|---|
-| GTA-01 | Prueba en el juego: crear personaje, aparecer, teléfono NPWD, tienda de ropa, garaje, taller y menú de clima. Revisar la consola `F8` | P+C | — | S | Todo en español y sin errores en `F8` ni en los logs |
+| GTA-01 | Prueba corta en el juego (lo que las pruebas automáticas no cubren): crear personaje, aparecer, teléfono, inventario, taller y consola `F8` | P+C | GTA-00e | S | Todo en español y sin errores en `F8` ni en los logs |
+| GTA-21 | Segundo lote de traducción: 123 textos que faltan en los `es.json` de Qbox (salen en inglés) y las interfaces web del HUD, taxímetro, carreras por vueltas, venta de vehículos, policía y pantalla de carga | C | — | M | `check_es.py` sin textos pendientes en B ni en D |
+| GTA-22 | Endurecer el servidor contra trampas: las 5 convars que ox_lib marca como inseguras (`sv_protectServerEntities`, `sv_filterRequestControl`…), probando que nada deja de funcionar | C | GTA-01 | S | ox_lib no muestra el aviso al arrancar y el juego funciona igual |
 | GTA-02 | Darte permisos de administrador dentro del juego (`group.admin` para tu identificador) | C | GTA-01 | S | El menú de admin de Qbox abre con tu cuenta |
 | GTA-03 | Copias de seguridad automáticas: volcado diario de la base de datos y de `serverdata/`, guardando 7 días, y una **restauración de prueba** | C | D4 | M | Restauración probada en una copia aparte |
 | GTA-04 | Liberar RAM según D1 y borrar el servidor de prueba antiguo (`FiveMBasicServerCFXDefault`) | C | D1 | S | RAM disponible medida antes y después |
@@ -42,7 +45,7 @@ Bloquean tareas de abajo. Basta con responder en el chat.
 | ID | Tarea | Quién | Depende | Tamaño | Hecho cuando |
 |---|---|---|---|---|---|
 | GTA-06 | Activar la whitelist elegida en D2 en txAdmin | C | D2 | S | Una cuenta no aprobada es rechazada |
-| GTA-07 | Redirigir en el router **solo el 30120 TCP y UDP** a la máquina. El 40120 (txAdmin) no se abre nunca | P | Fase 1 | S | Conexión desde fuera de casa (por ejemplo, con datos móviles) |
+| GTA-07 | Redirigir en el router **solo el 30120 TCP y UDP** a la máquina. El 40120 (txAdmin) no se abre nunca | P | Fase 1 (incluida GTA-22) | S | Conexión desde fuera de casa (por ejemplo, con datos móviles) |
 | GTA-08 | Dirección estable: enlace `cfx.re/join/…` de la lista de servidores (no hace falta dar la IP) o un DNS dinámico si la IP cambia | C | GTA-07 | S | Se entra con el enlace aunque cambie la IP |
 | GTA-09 | Prueba con 2-3 amigos: medir RAM, CPU y tick (`resmon`, rendimiento de txAdmin) y ajustar las plazas según D3 | P+C | GTA-07 | M | Sin tirones con los jugadores de la prueba; límite de plazas fijado con datos |
 
@@ -69,7 +72,7 @@ Bloquean tareas de abajo. Basta con responder en el chat.
 | ID | Tarea | Cuándo | Cómo |
 |---|---|---|---|
 | GTA-18 | Actualizar FXServer | Cuando salga un build *recommended* nuevo | Copia de seguridad → cambiar `FX_URL` en el `Dockerfile` → `docker compose up -d --build` → probar |
-| GTA-19 | Actualizar recursos de Qbox | Cada 1-2 meses o por seguridad | Copia de seguridad → actualizar → `apply_es.py --dry-run` → aplicar → probar en el juego |
+| GTA-19 | Actualizar recursos de Qbox | Cada 1-2 meses o por seguridad | Copia de seguridad → actualizar → `apply_es.py --dry-run` → aplicar → `check_es.py` → probar en el juego |
 | GTA-20 | Revisar copias y espacio en disco | Mensual | Comprobar que la última copia restaura |
 
 ## Fuera de alcance por ahora
