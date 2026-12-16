@@ -72,6 +72,9 @@ textos escritos directamente en el código. `i18n/apply_es.py` lo deja todo en e
    ultra-voltlab, DNI, prismáticos, mensajes del chat, menú de clima y hora, y el idioma del teléfono NPWD.
 4. Corrige los `es.json` que trae Qbox (41 textos en 9 recursos): el del inventario no era JSON válido,
    el de la policía tenía un `%s` de más que daba error al encarcelar, y varios tenían claves renombradas.
+5. Corrige fallos de Qbox encontrados al probar (`FIXES`). Por ejemplo, el error de chat al entrar
+   (`TypeError: Cannot read properties of undefined (reading 'replace')` en `chat.js`): el mensaje
+   «X se ha unido» llegaba antes de que se cargara el tema del chat que define su plantilla.
 
 La carpeta del servidor la crea txAdmin dentro de `serverdata/` (por ejemplo `serverdata/Qbox_XXXX.base`):
 

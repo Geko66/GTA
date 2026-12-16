@@ -19,6 +19,8 @@ import re
 import sys
 from pathlib import Path
 
+from apply_es import FIXES, replace  # misma carpeta: las correcciones de código conocidas
+
 STR = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"")
 JS_TPL = re.compile(r"`(?:[^`\\]|\\.)*`")         # plantillas de JS (pueden ocupar varias líneas)
 HTML_TXT = re.compile(r">[^<>]*<")                  # texto visible entre etiquetas
@@ -54,6 +56,9 @@ def main() -> int:
         if not n.exists():
             continue
         a, b = o.read_text(encoding="utf-8"), n.read_text(encoding="utf-8")
+        key = rel.as_posix().removeprefix("resources/")
+        for mode, old, new in FIXES.get(key, []):  # una corrección de código no cuenta como fallo
+            a = replace(a, mode, old, new)
         def skel(t: str) -> str:
             if o.suffix in (".html", ".htm"):
                 t = HTML_TXT.sub("><", t)

@@ -9,6 +9,8 @@ Hace cuatro cosas:
      (carreras, marcador, minijuegos, menú de clima, teléfono NPWD...).
   4. Corrige los es.json que trae Qbox: JSON roto, claves renombradas y
      marcadores %s que no coinciden con el inglés.
+  5. Corrige fallos de Qbox encontrados al probar (FIXES), como el error del
+     chat al entrar al servidor.
 
 Es idempotente: lo ya traducido se deja como está. Si un recurso se actualizó y
 alguna cadena ya no existe, ese archivo NO se modifica y se avisa (nada a medias).
@@ -237,6 +239,22 @@ LOCALE_KEYS: dict[str, dict[str, str]] = {
 }
 
 
+# Fallos de los recursos de Qbox que no son de idioma, con el mismo formato que CODE.
+# check_es.py los aplica también al original antes de comparar (prueba A).
+JOIN_TPL = '<p class="message-wrapper"><span class="join"><span>{0}</span></span></p>'
+QUIT_TPL = '<p class="message-wrapper"><span class="quit"><span>{0}</span></span></p>'
+FIXES = {
+    # El mensaje de entrada se envía también al jugador que entra, a veces antes de que su chat
+    # cargue el tema que define las plantillas "join"/"quit": chat.js falla con
+    # "TypeError: Cannot read properties of undefined (reading 'replace')".
+    # Enviando la plantilla en sí (template) en vez de su nombre (templateId) no depende del tema.
+    "[qbx]/qbx_chat_theme/server/join-messages.lua": [
+        (RAW, "templateId = 'join',", f"template = '{JOIN_TPL}',"),
+        (RAW, "templateId = 'quit',", f"template = '{QUIT_TPL}',"),
+    ],
+}
+
+
 def set_key(d: dict, flat_key: str, value: str) -> bool:
     """Pone una clave con puntos (a.b.c) en el JSON anidado. Devuelve True si cambia algo."""
     if flat_key in d and not isinstance(d[flat_key], dict):
@@ -351,32 +369,38 @@ def main() -> int:
                 continue
         w.write(rel, content); print(f"  copiado      {rel_res}")
 
+    def apply_table(table: dict, done: str, already: str) -> int:
+        """Aplica una tabla de sustituciones (CODE o FIXES). Devuelve cuántas hizo."""
+        nonlocal problems
+        applied = 0
+        for rel_res, pairs in table.items():
+            rel = f"resources/{rel_res}"
+            p = server / rel
+            if not p.exists():
+                print(f"  no instalado {rel_res}"); continue
+            text = p.read_text(encoding="utf-8")
+            pending, missing = [], []
+            for mode, en, es in pairs:
+                if count(text, mode, en):
+                    pending.append((mode, en, es))
+                elif not count(text, mode, es):
+                    missing.append(en)
+            if missing:
+                print(f"  NO APLICADO  {rel_res}: no encuentro {missing} (¿recurso actualizado?)"); problems += 1; continue
+            if not pending:
+                print(f"  {already:<12} {rel_res}"); continue
+            n = 0
+            for mode, en, es in pending:
+                n += count(text, mode, en)
+                text = replace(text, mode, en, es)
+            if rel.endswith(".json"):
+                json.loads(text)
+            w.write(rel, text); applied += n
+            print(f"  {done:<12} {rel_res} ({n})")
+        return applied
+
     print("\n== 3. Textos en el código ==")
-    total = 0
-    for rel_res, pairs in CODE.items():
-        rel = f"resources/{rel_res}"
-        p = server / rel
-        if not p.exists():
-            print(f"  no instalado {rel_res}"); continue
-        text = p.read_text(encoding="utf-8")
-        pending, missing = [], []
-        for mode, en, es in pairs:
-            if count(text, mode, en):
-                pending.append((mode, en, es))
-            elif not count(text, mode, es):
-                missing.append(en)
-        if missing:
-            print(f"  NO APLICADO  {rel_res}: no encuentro {missing} (¿recurso actualizado?)"); problems += 1; continue
-        if not pending:
-            print(f"  ya traducido {rel_res}"); continue
-        n = 0
-        for mode, en, es in pending:
-            n += count(text, mode, en)
-            text = replace(text, mode, en, es)
-        if rel.endswith(".json"):
-            json.loads(text)
-        w.write(rel, text); total += n
-        print(f"  traducido    {rel_res} ({n} textos)")
+    total = apply_table(CODE, "traducido", "ya traducido")
 
     print("\n== 4. Correcciones en los es.json de Qbox ==")
     for rel_res, keys in LOCALE_KEYS.items():
@@ -404,7 +428,10 @@ def main() -> int:
         w.write(rel, text); total += changed
         print(f"  corregido    {rel_res} ({'JSON reparado, ' if repaired else ''}{changed} textos)")
 
-    print(f"\nHecho. Textos traducidos ahora: {total}. Avisos: {problems}.")
+    print("\n== 5. Fallos de Qbox corregidos ==")
+    total += apply_table(FIXES, "corregido", "ya corregido")
+
+    print(f"\nHecho. Cambios hechos ahora: {total}. Avisos: {problems}.")
     if not a.dry_run:
         print("Reinicia el servidor desde txAdmin para que se apliquen los cambios.")
     return 1 if problems else 0

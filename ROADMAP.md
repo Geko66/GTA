@@ -15,6 +15,7 @@ Cada fase empieza cuando la anterior está cerrada; dentro de una fase, el orden
 | GTA-00c | Traducción al español: idioma, 4 `es.json` y 98 textos del código (`i18n/apply_es.py`) |
 | GTA-00d | Repositorio con despliegue reproducible y sin secretos |
 | GTA-00e | Pruebas sin entrar al juego (`i18n/check_es.py`, sintaxis Lua/JS, recursos arrancados, base de datos, interfaces en el navegador). Encontraron y se corrigieron: `es.json` del inventario roto, error de Lua de la policía al encarcelar, 40 textos con claves renombradas y el «5 of 48» del marcador |
+| GTA-00f | Error del chat al entrar (`reading 'replace'` en `chat.js`), visto en la primera prueba física: reproducido con el chat real en el navegador y corregido en `qbx_chat_theme` |
 
 ## Decisiones pendientes del propietario
 
