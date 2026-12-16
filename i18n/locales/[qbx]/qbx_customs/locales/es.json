@@ -1,0 +1,96 @@
+{
+    "notifications": {
+        "success": {
+            "repaired": "¡Vehículo reparado!",
+            "paid": "Has pagado $%s desde tu cuenta bancaria"
+        },
+        "error": {
+            "money": "¡No tienes suficiente dinero!",
+            "alreadyInstalled": "Ya tienes esta modificación instalada"
+        },
+        "inform": {
+            "carNoPerformanceUpgrades": "Este vehículo no tiene mejoras de rendimiento disponibles"
+        },
+        "props": {
+            "installTitle": "Taller"
+        }
+    },
+    "dragCam": {
+        "zoomIn": "Aumentar zoom",
+        "zoomOut": "Reducir zoom",
+        "toggleDoors": "Abrir/cerrar puertas",
+        "changeView": "Alternar vista en primera persona"
+    },
+    "textUI": {
+        "tune": "Pulsa [E] para tunear tu coche"
+    },
+    "menus": {
+        "main": {
+            "title": "Popcorn Customs",
+            "repair": "Reparar",
+            "performance": "Rendimiento",
+            "parts": "Estética - Piezas",
+            "colors": "Estética - Colores",
+            "extras": "Extras"
+        },
+        "colors": {
+            "primary": "Pintura principal",
+            "secondary": "Pintura secundaria",
+            "neon": "Neón",
+            "cosmetics_colors": "Estética - Colores"
+        },
+        "neon": {
+            "title": "Neón",
+            "neon": "Neón %s%s",
+            "color": "Color del neón",
+            "installed": "Neón instalado: %s"
+        },
+        "paint": {
+            "title": "Estética - Colores",
+            "primary": "Pintura principal",
+            "secondary": "Pintura secundaria"
+        },
+        "parts": {
+            "title": "Estética - Piezas",
+            "wheels": "Ruedas"
+        },
+        "performance": {
+            "title": "Rendimiento",
+            "turbo": "Turbo"
+        },
+        "wheels": {
+            "title": "Ruedas",
+            "bikeRear": "Rueda trasera de moto",
+            "installed": "Instalado: %s %s"
+        },
+        "options": {
+            "interior": "Interior",
+            "livery": "Vinilo",
+            "pearlescent": "Perlado",
+            "plateIndex": {
+                "title": "Tipo de matrícula",
+                "installed": "Matrícula instalada: %s"
+            },
+            "tyreSmoke": "Humo de neumáticos",
+            "wheelColor": "Color de llantas",
+            "windowTint": {
+                "title": "Tintado de lunas",
+                "installed": "Tintado de lunas instalado: %s"
+            },
+            "xenon": {
+                "title": "Xenón",
+                "installed": "Xenón instalado: %s"
+            }
+        },
+        "general": {
+            "stock": "De serie",
+            "enabled": "Activado",
+            "disabled": "Desactivado",
+            "installed": "Instalado: %s",
+            "applied": "Aplicado: %s"
+        }
+    },
+    "general": {
+        "payReason": "Taller"
+    }
+}

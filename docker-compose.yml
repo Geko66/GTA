@@ -1,0 +1,36 @@
+# Servidor FiveM + base de datos MariaDB dedicada.
+# Las contraseñas se leen de un archivo .env (copia .env.example). Nunca subas .env a git.
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: fivem-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD en el archivo .env}
+      MARIADB_DATABASE: ${DB_NAME:-qbcore}
+      MARIADB_USER: ${DB_USER:-qbcore}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+    volumes:
+      - ./dbstore:/var/lib/mysql
+    mem_limit: 1g
+    # Sin puertos publicados: solo el contenedor fivem accede a la base de datos (host "mariadb").
+
+  fivem:
+    build: .
+    image: fivem-local:38435
+    container_name: fivem
+    restart: unless-stopped
+    ports:
+      - "30120:30120/tcp"
+      - "30120:30120/udp"
+      - "40120:40120/tcp"
+    volumes:
+      - ./serverdata:/opt/cfx/txData
+    # El build Linux de FXServer usa proot (ptrace): necesita estas dos opciones.
+    security_opt:
+      - seccomp:unconfined
+    cap_add:
+      - SYS_PTRACE
+    stdin_open: true
+    tty: true
+    mem_limit: 4g

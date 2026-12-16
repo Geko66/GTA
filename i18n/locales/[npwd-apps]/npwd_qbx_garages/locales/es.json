@@ -1,0 +1,9 @@
+{
+    "notification": {
+        "marked": "Vehículo marcado en el mapa",
+        "cannot_locate": "No se puede localizar este vehículo"
+    },
+    "states": {
+        "garage_unknown": "Garaje desconocido"
+    }
+}

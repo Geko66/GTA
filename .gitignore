@@ -1,0 +1,11 @@
+# Secretos
+.env
+
+# Datos en ejecución (servidor, txAdmin, base de datos)
+serverdata/
+dbstore/
+
+# Restos de herramientas
+i18n-staging/
+__pycache__/
+*.pyc
